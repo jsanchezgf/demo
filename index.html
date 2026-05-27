@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microcréditos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ── HEADER GLOBAL ── -->
+<header id="site-header">
+    <a class="header-logo" href="#" onclick="mostrarPagina('page-simulador'); return false;">
+        <img src="vida_cash-10 1.png" alt="VidaCash" height="38">
+    </a>
+    <!-- Cuando no hay sesión -->
+    <button id="header-session-btn" class="btn-session" onclick="headerSessionAction()">
+        Iniciar sesión
+    </button>
+
+    <!-- Cuando hay sesión activa -->
+    <div id="header-user-menu" class="header-user-menu" style="display:none;">
+        <div class="header-user-trigger">
+            <div class="header-avatar" id="header-avatar-initial">J</div>
+            <span class="header-user-name" id="header-user-name-text">Juan</span>
+            <svg class="header-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+        <div class="header-dropdown">
+            <div class="header-dropdown-inner">
+                <button class="header-dropdown-item" onclick="irALogin('dashboard')">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                    Mi área
+                </button>
+                <div class="header-dropdown-divider"></div>
+                <button class="header-dropdown-item" onclick="mostrarPagina('page-simulador')">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    Ayuda
+                </button>
+                <div class="header-dropdown-divider"></div>
+                <button class="header-dropdown-item danger" onclick="cerrarSesion()">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    Cerrar sesión
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ── P1 · SIMULADOR PÚBLICO ── -->
+<div id="page-simulador" class="page active">
+    <div class="home">
+        <div class="logo-home">
+            <img src="vida_cash-10 1.png" alt="VidaCash" height="38">
+            <span>Solo para docentes del sistema público</span>
+            <p>Resolvemos tus necesidades de forma inmediata</p>
+        </div>
+        
+        <div class="card">
+            <div class="section-header">
+                <div class="section-label">Simulador</div>
+                <div class="section-title">Calcula tu crédito</div>
+            </div>
+            <div class="range-wrap">
+                <div class="range-header">
+                    <span class="range-label">¿Cuánto necesitas?</span>
+                    <span class="range-value-box" id="sim_import_total">L 3,000.00</span>
+                </div>
+                <input type="range" id="sim_import" min="100" max="30000" step="100" value="3000">
+                <div class="range-limits"><span>L 100</span><span>L 30,000</span></div>
+            </div>
+            <div class="range-wrap">
+                <div class="range-header">
+                    <span class="range-label">¿En cuántos meses?</span>
+                    <span class="range-value-box" id="sim_plazo_total">12 meses</span>
+                </div>
+                <input type="range" id="sim_plazo" min="6" max="36" step="1" value="12">
+                <div class="range-limits"><span>6 meses</span><span>36 meses</span></div>
+            </div>
+            <div class="loan-summary">
+                <div class="summary-item">
+                    <span class="s-label">Cuota mensual</span>
+                    <span class="s-val" id="sim_cuota">—</span>
+                </div>
+                <div class="summary-item">
+                    <span class="s-label">Total a devolver</span>
+                    <span class="s-val" id="sim_total">—</span>
+                </div>
+                <div class="summary-item">
+                    <span class="s-label">Intereses totales</span>
+                    <span class="s-val neutral" id="sim_intereses">—</span>
+                </div>
+                <div class="summary-item">
+                    <span class="s-label">TAE</span>
+                    <span class="s-val neutral">24 % anual</span>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="irALogin('solicitud')">Solicitar →</button>
+        </div>
+
+        <div class="gradient"></div>
+    </div>
+
+    <div class="home-cta" id="home-cta">
+        <img src="modelo 1.png" alt="VidaCash">
+        <div class="text-cta">
+            <h2>¿Cómo solicitar?</h2>
+            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Hic accusantium, officiis laudantium reiciendis quaerat ipsum provident! Aliquam rerum ipsam odit voluptatem! Libero, dolorem! Inventore dolore iste vitae unde in magnam?</p>
+            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Hic accusantium, officiis laudantium reiciendis quaerat ipsum provident! Aliquam rerum ipsam odit voluptatem! Libero, dolorem! Inventore dolore iste vitae unde in magnam?</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="foot-col">
+            <a href="#" onclick="mostrarPagina('page-simulador'); return false;">
+                <img src="vida_cash-10 1.png" alt="VidaCash" height="50">
+            </a>
+        </div>
+        <div class="foot-col">
+            <a href="#">Sobre Nosotros</a>
+            <a href="#">Preguntas frecuentes</a>
+        </div>
+        <div class="foot-col">
+            <a href="#">Política de privacidad</a>
+            <a href="#">Política de cookies</a>
+            <a href="#">Aviso legal</a>
+        </div>
+        <div class="foot-col">
+            <p>Atención al clientes:</p>
+            <p>[horario]</p>
+            <p>Num 000 00 00 00</p>
+            <p>demo@ejemplo.com</p>
+        </div>
+    </div>
+</div>
+
+
+<!-- ── P2 · LOGIN (multipropósito) ── -->
+<div id="page-index" class="page">
+    
+    <div class="card" id="card-login">
+        <div class="section-header">
+            <div class="section-label">Acceso Clientes</div>
+            <div class="section-title" id="login-title">Identifícate para continuar</div>
+        </div>
+        <div class="info-note">
+            <p>
+                Demo: DNI <strong>1111</strong> / contraseña <strong>pass1</strong>
+                (también 2222/pass2, 3333/pass3).
+            </p>
+        </div>
+        <div class="field">
+            <label for="log_iden">Nº de Identificación (DNI)</label>
+            <input type="text" id="log_iden" placeholder="Ej. 1111" autocomplete="username">
+        </div>
+        <div class="field">
+            <label for="log_password">Contraseña</label>
+            <input type="password" id="log_password" autocomplete="current-password">
+        </div>
+        <button class="btn-primary" onclick="login()">Acceder →</button>
+        <br>
+        <div class="field" style="margin-top: 1rem;">
+            <span>¿No tienes un usuario?</label>
+            <button class="btn-primary" onclick="mostrarPagina('page-simulador'); setTimeout(() => { const el = document.getElementById('home-cta'); const top = el.getBoundingClientRect().top + window.scrollY - 80; window.scrollTo({ top, behavior: 'smooth' }); }, 50);">¿Cómo acceder?</button>
+        </div>
+        <button class="btn-ghost" onclick="mostrarPagina('page-simulador');"
+                style="width:100%;margin-top:.6rem;">← Volver</button>
+    </div>
+</div>
+
+
+<!-- ── P3 · DASHBOARD DE USUARIO ── -->
+<div id="page-dashboard" class="page page-wide">
+
+    <div class="dash-welcome-banner">
+        <div class="dash-welcome-greeting">Bienvenido, <span id="name_user">Juan</span></div>
+        <div class="dash-welcome-sub">Comprueba tus solicitudes y revisa tus documentos</div>
+    </div>
+
+    <div class="monthly-progress-card">
+        <div class="monthly-progress-head">
+            <span id="monthly_used">L 0</span>
+            <span id="monthly_limit">L 0</span>
+        </div>
+        <div class="monthly-progress-bar">
+            <div class="monthly-progress-fill" id="monthly_progress_fill"></div>
+        </div>
+        <div class="monthly-progress-label">Progreso mensual disponible</div>
+    </div>
+
+    <!-- KPIs rápidos -->
+    <div class="kpi-row kpi-row-3">
+        <div class="kpi-card">
+            <div class="kpi-label">Préstamos activos</div>
+            <div class="kpi-val" id="kpi_activos">1</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Cuota próxima</div>
+            <div class="kpi-val" id="kpi_cuota">L 857.41</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Desembolsado este mes</div>
+            <div class="kpi-val" id="kpi_desembolsado">—</div>
+        </div>
+    </div>
+
+    <!-- Botón nueva solicitud -->
+    <button class="btn-primary btn-dash-solicitar" onclick="irASimuladorDesdePanel()">
+        + Nuevo préstamo
+    </button>
+
+    <!-- Historial de solicitudes -->
+    <div class="dash-section">
+        <div class="dash-section-title">Mis solicitudes</div>
+        <div class="solicitudes-list" id="solicitudes-list">
+            <!-- generado por JS -->
+        </div>
+    </div>
+
+    <!-- Documentos -->
+    <div class="dash-section">
+        <div class="dash-section-title" style="display:flex;justify-content:space-between;align-items:center;">
+            <span>Mis documentos</span>
+            <span style="font-family:'DM Sans',sans-serif;font-weight:600;font-size:.85rem;color:var(--sky);background:rgba(59,191,207,.1);padding:.2rem .65rem;border-radius:20px;">6/6</span>
+        </div>
+        <div class="docs-list">
+            <div class="doc-item">
+                <div class="doc-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="2" width="13" height="18" rx="2" fill="#3BBFCF" opacity=".15"/>
+                        <rect x="3" y="2" width="13" height="18" rx="2" stroke="#3BBFCF" stroke-width="1.5"/>
+                        <path d="M7 7h5M7 10h7M7 13h4" stroke="#3BBFCF" stroke-width="1.2" stroke-linecap="round"/>
+                        <rect x="13" y="11" width="8" height="9" rx="1.5" fill="#2260B8"/>
+                        <text x="17" y="18" font-size="4.5" fill="#fff" text-anchor="middle" font-family="Sora,sans-serif" font-weight="700">PNG</text>
+                    </svg>
+                </div>
+                <div class="doc-info">
+                    <div class="doc-name">Fotocopia del DNI</div>
+                </div>
+                <div class="doc-badge badge-neutral">PNG</div>
+            </div>
+            <div class="doc-item">
+                <div class="doc-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="2" width="13" height="18" rx="2" fill="#3BBFCF" opacity=".15"/>
+                        <rect x="3" y="2" width="13" height="18" rx="2" stroke="#3BBFCF" stroke-width="1.5"/>
+                        <path d="M7 7h5M7 10h7M7 13h4" stroke="#3BBFCF" stroke-width="1.2" stroke-linecap="round"/>
+                        <rect x="13" y="11" width="8" height="9" rx="1.5" fill="#DC2626"/>
+                        <text x="17" y="18" font-size="4.5" fill="#fff" text-anchor="middle" font-family="Sora,sans-serif" font-weight="700">PDF</text>
+                    </svg>
+                </div>
+                <div class="doc-info">
+                    <div class="doc-name">Fotocopia del RTN (Registro Tributario Nacional)</div>
+                </div>
+                <div class="doc-badge" style="background:rgba(220,38,38,.1);color:#DC2626;">PDF</div>
+            </div>
+            <div class="doc-item">
+                <div class="doc-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="2" width="13" height="18" rx="2" fill="#3BBFCF" opacity=".15"/>
+                        <rect x="3" y="2" width="13" height="18" rx="2" stroke="#3BBFCF" stroke-width="1.5"/>
+                        <path d="M7 7h5M7 10h7M7 13h4" stroke="#3BBFCF" stroke-width="1.2" stroke-linecap="round"/>
+                        <rect x="13" y="11" width="8" height="9" rx="1.5" fill="#2260B8"/>
+                        <text x="17" y="18" font-size="4.5" fill="#fff" text-anchor="middle" font-family="Sora,sans-serif" font-weight="700">PNG</text>
+                    </svg>
+                </div>
+                <div class="doc-info">
+                    <div class="doc-name">Fotocopia de recibo de servicio público vigente</div>
+                </div>
+                <div class="doc-badge badge-neutral">PNG</div>
+            </div>
+            <div class="doc-item">
+                <div class="doc-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="2" width="13" height="18" rx="2" fill="#3BBFCF" opacity=".15"/>
+                        <rect x="3" y="2" width="13" height="18" rx="2" stroke="#3BBFCF" stroke-width="1.5"/>
+                        <path d="M7 7h5M7 10h7M7 13h4" stroke="#3BBFCF" stroke-width="1.2" stroke-linecap="round"/>
+                        <rect x="13" y="11" width="8" height="9" rx="1.5" fill="#2260B8"/>
+                        <text x="17" y="18" font-size="4.5" fill="#fff" text-anchor="middle" font-family="Sora,sans-serif" font-weight="700">PNG</text>
+                    </svg>
+                </div>
+                <div class="doc-info">
+                    <div class="doc-name">Fotocopia de libreta bancaria</div>
+                    <div class="doc-sub">Nombre de la institución y número de cuenta</div>
+                </div>
+                <div class="doc-badge badge-neutral">PNG</div>
+            </div>
+            <div class="doc-item">
+                <div class="doc-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="2" width="13" height="18" rx="2" fill="#3BBFCF" opacity=".15"/>
+                        <rect x="3" y="2" width="13" height="18" rx="2" stroke="#3BBFCF" stroke-width="1.5"/>
+                        <path d="M7 7h5M7 10h7M7 13h4" stroke="#3BBFCF" stroke-width="1.2" stroke-linecap="round"/>
+                        <rect x="13" y="11" width="8" height="9" rx="1.5" fill="#DC2626"/>
+                        <text x="17" y="18" font-size="4.5" fill="#fff" text-anchor="middle" font-family="Sora,sans-serif" font-weight="700">PDF</text>
+                    </svg>
+                </div>
+                <div class="doc-info">
+                    <div class="doc-name">Voucher de pago del último mes</div>
+                </div>
+                <div class="doc-badge" style="background:rgba(220,38,38,.1);color:#DC2626;">PDF</div>
+            </div>
+            <div class="doc-item">
+                <div class="doc-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="2" width="13" height="18" rx="2" fill="#3BBFCF" opacity=".15"/>
+                        <rect x="3" y="2" width="13" height="18" rx="2" stroke="#3BBFCF" stroke-width="1.5"/>
+                        <path d="M7 7h5M7 10h7M7 13h4" stroke="#3BBFCF" stroke-width="1.2" stroke-linecap="round"/>
+                        <rect x="13" y="11" width="8" height="9" rx="1.5" fill="#2260B8"/>
+                        <text x="17" y="18" font-size="4.5" fill="#fff" text-anchor="middle" font-family="Sora,sans-serif" font-weight="700">PNG</text>
+                    </svg>
+                </div>
+                <div class="doc-info">
+                    <div class="doc-name">Carné de afiliado a AMAJUPENH</div>
+                    <div class="doc-sub">Original y fotocopia legible, si procede</div>
+                </div>
+                <div class="doc-badge badge-neutral">PNG</div>
+            </div>
+            <label for="file-upload-dash" class="doc-item" style="cursor: pointer; border: 2px dashed var(--sky); justify-content: center;">
+                <span class="doc-name" style="font-weight: bold;">+ Subir nuevo documento</span>
+            </label>
+            <input id="file-upload-dash" type="file" style="display: none;" onchange="alert('Funcionalidad de subida en desarrollo')">
+        </div>
+        <div class="pending-badge">
+            ⏳ Pendiente: módulo real de subida de documentos
+        </div>
+    </div>
+</div>
+
+
+<!-- ── P4 · CONFIRMAR SOLICITUD ── -->
+<div id="page-credito" class="page">
+
+    <div class="card">
+        <div class="welcome-row">
+            <div class="welcome-avatar" id="avatar_initial">J</div>
+            <div class="welcome-text">
+                <strong>Bienvenido, <span id="name_user">Juan</span></strong>
+                Confirma tu solicitud de microcrédito
+            </div>
+        </div>
+        <div class="section-header">
+            <div class="section-label">Simulador</div>
+            <div class="section-title">Ajusta tu crédito</div>
+        </div>
+        <div class="range-wrap">
+            <div class="range-header">
+                <span class="range-label">¿Cuánto necesitas?</span>
+                <span class="range-value-box" id="conf_sim_import_total">L 3,000.00</span>
+            </div>
+            <input type="range" id="conf_sim_import" min="100" max="30000" step="100" value="3000">
+            <div class="range-limits"><span>L 100</span><span>L 30,000</span></div>
+        </div>
+        <div class="range-wrap">
+            <div class="range-header">
+                <span class="range-label">¿En cuántos meses?</span>
+                <span class="range-value-box" id="conf_sim_plazo_total">12 meses</span>
+            </div>
+            <input type="range" id="conf_sim_plazo" min="6" max="36" step="1" value="12">
+            <div class="range-limits"><span>6 meses</span><span>36 meses</span></div>
+        </div>
+        <div class="loan-summary">
+            <div class="summary-item">
+                <span class="s-label">Importe solicitado</span>
+                <span class="s-val" id="conf_importe">—</span>
+            </div>
+            <div class="summary-item">
+                <span class="s-label">Plazo</span>
+                <span class="s-val neutral" id="conf_plazo">—</span>
+            </div>
+            <div class="summary-item">
+                <span class="s-label">Cuota mensual</span>
+                <span class="s-val" id="conf_cuota">—</span>
+            </div>
+            <div class="summary-item">
+                <span class="s-label">Total a devolver</span>
+                <span class="s-val neutral" id="conf_total">—</span>
+            </div>
+        </div>
+        <div class="conditions-wrap">
+            <input type="checkbox" id="check-condiciones">
+            <label for="check-condiciones">
+                He leído y acepto las
+                <a href="#" onclick="return false;">condiciones del préstamo</a>
+                y la <a href="#" onclick="return false;">política de privacidad</a>.
+                Autorizo el descuento de cuotas vía nómina del Ministerio.
+            </label>
+        </div>
+        <button class="btn-primary" id="btn-solicitar" onclick="irABanco()" disabled>
+            Continuar →
+        </button>
+        <br>
+        <button class="btn-ghost" onclick="volverDesdeConfirmar()" style="width:100%;margin-top:.6rem;">
+            ← Volver
+        </button>
+    </div>
+</div>
+
+
+<!-- ── P5 · DATOS BANCARIOS ── -->
+<div id="page-banco" class="page">
+    
+    <div class="card">
+        <div class="section-header">
+            <div class="section-label">Datos Bancarios</div>
+            <div class="section-title">Cuenta de desembolso</div>
+        </div>
+        <div class="loan-summary">
+            <div class="summary-item">
+                <span class="s-label">Importe solicitado</span>
+                <span class="s-val" id="banco_importe">—</span>
+            </div>
+            <div class="summary-item">
+                <span class="s-label">Plazo</span>
+                <span class="s-val neutral" id="banco_plazo">—</span>
+            </div>
+            <div class="summary-item">
+                <span class="s-label">Cuota mensual</span>
+                <span class="s-val" id="banco_cuota">—</span>
+            </div>
+            <div class="summary-item">
+                <span class="s-label">Total a devolver</span>
+                <span class="s-val neutral" id="banco_total">—</span>
+            </div>
+        </div>
+        <div class="field">
+            <label for="cuenta">Últimos 4 dígitos de tu cuenta bancaria</label>
+            <input type="number" id="cuenta" placeholder="Ej. 1234" min="1000" max="9999">
+        </div>
+        <div class="pending-badge">
+            ⏳ Pendiente: generación automática del contrato de préstamo
+        </div>
+        <button class="btn-primary" onclick="enviarBanco()">Enviar solicitud →</button>
+        <br>
+        <button class="btn-ghost" onclick="mostrarPagina('page-credito');"
+                style="width:100%;margin-top:.6rem;">← Volver</button>
+    </div>
+</div>
+
+
+<!-- ── P6 · RESULTADO ── -->
+<div id="page-resultado" class="page">
+    
+    <div class="card result-card">
+        <div class="result-icon" id="res-icon">✓</div>
+        <h2 class="result-title" id="res-title">Solicitud enviada</h2>
+        <p class="result-desc" id="res-desc">Tu solicitud ha sido registrada correctamente.</p>
+        <div class="pending-badge">
+            ⏳ Pendiente: notificación automática por correo / SMS
+        </div>
+        <button class="btn-primary" id="btn-resultado-volver" onclick="volverDesdeResultado()">Ir a mi área</button>
+    </div>
+</div>
+
+
+<!-- ── MODAL DETALLE SOLICITUD ── -->
+<div id="modal-solicitud" class="modal-overlay" onclick="cerrarModal(event)">
+    <div class="modal-card">
+        <button class="modal-close" onclick="cerrarModalBtn()">✕</button>
+        <div class="modal-header">
+            <div class="modal-badge-wrap"><span class="doc-badge" id="modal-badge">Activo</span></div>
+            <div class="modal-id" id="modal-id">#001</div>
+            <div class="modal-fecha" id="modal-fecha">14 mar 2026</div>
+        </div>
+        <div class="modal-body">
+            <div class="modal-section-title">Detalle del crédito</div>
+            <div class="modal-grid">
+                <div class="modal-item"><span class="modal-label">Importe solicitado</span><span class="modal-val" id="modal-importe">—</span></div>
+                <div class="modal-item"><span class="modal-label">Plazo</span><span class="modal-val" id="modal-plazo">—</span></div>
+                <div class="modal-item"><span class="modal-label">Cuota mensual</span><span class="modal-val" id="modal-cuota">—</span></div>
+                <div class="modal-item"><span class="modal-label">Total a devolver</span><span class="modal-val" id="modal-total">—</span></div>
+            </div>
+            <div class="modal-section-title">Interés aplicado</div>
+            <div class="modal-grid">
+                <div class="modal-item"><span class="modal-label">Tasa anual (TAE)</span><span class="modal-val modal-highlight" id="modal-tae">—</span></div>
+                <div class="modal-item"><span class="modal-label">Tasa mensual</span><span class="modal-val modal-highlight" id="modal-tasa-mensual">—</span></div>
+                <div class="modal-item"><span class="modal-label">Intereses totales</span><span class="modal-val" id="modal-intereses">—</span></div>
+            </div>
+            <div class="modal-section-title">Periodo del préstamo</div>
+            <div class="modal-timeline">
+                <div class="modal-timeline-track"><div class="modal-timeline-dot dot-start"></div><div class="modal-timeline-line"></div><div class="modal-timeline-dot dot-end"></div></div>
+                <div class="modal-timeline-labels">
+                    <div class="modal-timeline-label"><span class="modal-label">Inicio (transferencia)</span><span class="modal-val" id="modal-inicio">—</span></div>
+                    <div class="modal-timeline-label" style="text-align:right"><span class="modal-label">Finalización prevista</span><span class="modal-val" id="modal-fin">—</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
